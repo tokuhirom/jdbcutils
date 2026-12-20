@@ -1,9 +1,9 @@
 jdbcutils
 =========
 
-[![Build Status](https://travis-ci.org/tokuhirom/jdbcutils.svg?branch=master)](https://travis-ci.org/tokuhirom/jdbcutils)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/me.geso/jdbcutils/badge.svg)](https://maven-badges.herokuapp.com/maven-central/me.geso/jdbcutils)
-[![Javadoc](https://javadoc-emblem.rhcloud.com/doc/me.geso/jdbcutils/badge.svg)](http://www.javadoc.io/doc/me.geso/jdbcutils/)
+[![CI](https://github.com/tokuhirom/jdbcutils/actions/workflows/ci.yml/badge.svg)](https://github.com/tokuhirom/jdbcutils/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/me.geso/jdbcutils)](https://central.sonatype.com/artifact/me.geso/jdbcutils)
+[![Javadoc](https://javadoc.io/badge2/me.geso/jdbcutils/javadoc.svg)](https://javadoc.io/doc/me.geso/jdbcutils)
 
 This is a tiny utility library for JDBC.
 
@@ -17,4 +17,18 @@ This is a tiny utility library for JDBC.
 
 You can see the javadoc on javadoc.io.
 
-http://www.javadoc.io/doc/me.geso/jdbcutils/
+https://javadoc.io/doc/me.geso/jdbcutils
+
+## Development
+
+The tests need a MySQL server with a `test` database.
+
+    docker run -d --rm -p 3306:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=test mysql:8.4
+    ./gradlew build
+
+Use `-Dtest.dburl=... -Dtest.dbuser=... -Dtest.dbpassword=...` to point the tests at another server.
+
+## Release
+
+Publish a GitHub release whose tag is the version (e.g. `2.2.1`).
+`.github/workflows/release.yml` then publishes it to Maven Central.

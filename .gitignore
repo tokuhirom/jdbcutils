@@ -3,3 +3,7 @@
 /.settings/
 /target/
 /.idea/
+/build/
+/.gradle/
+/.kotlin/
+*.iml

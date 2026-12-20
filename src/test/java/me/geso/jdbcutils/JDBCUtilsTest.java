@@ -79,6 +79,9 @@ public class JDBCUtilsTest {
 			connection,
 			"SELECT GET_LOCK('hoge', 100)",
 			Collections.emptyList());
+		JDBCUtils.executeQuery(
+			connection,
+			new Query("SELECT RELEASE_LOCK(?)", Collections.singletonList("hoge")));
 		try (Stream<Map<String, Object>> stream = JDBCUtils.executeQueryStream(connection,
 			"SELECT * FROM x ORDER BY id DESC",
 			Collections.emptyList(),
