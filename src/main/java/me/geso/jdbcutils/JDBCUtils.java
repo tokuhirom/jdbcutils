@@ -136,6 +136,21 @@ public class JDBCUtils {
 	 * This method is useful when calling the SELECT query has side effects, e.g. `SELECT GET_LOCK('hoge', 3)`.
 	 *
 	 * @param connection
+	 * @param query
+	 * @throws RichSQLException
+	 */
+	public static void executeQuery(final Connection connection,
+			final Query query)
+			throws RichSQLException {
+		JDBCUtils.executeQuery(connection,
+			query.getSQL(), query.getParameters());
+	}
+
+	/**
+	 * Execute query without callback.
+	 * This method is useful when calling the SELECT query has side effects, e.g. `SELECT GET_LOCK('hoge', 3)`.
+	 *
+	 * @param connection
 	 * @param sql
 	 * @param params
 	 * @throws RichSQLException
